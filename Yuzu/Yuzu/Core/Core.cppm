@@ -1,3 +1,7 @@
 ﻿export module Yuzu.Core;
 
-export import :Logger;
+export import :Common;
+
+export import :Debug.Profiler;
+
+export import :IO.Logger;

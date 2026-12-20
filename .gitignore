@@ -6,3 +6,4 @@ build
 .xmake
 vsxmake2022
 Yuzu.sln
+compile_commands.json

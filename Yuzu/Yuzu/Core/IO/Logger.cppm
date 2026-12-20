@@ -1,4 +1,4 @@
-﻿export module Yuzu.Core:Logger;
+﻿export module Yuzu.Core:IO.Logger;
 import std;
 import <source_location>;
 
