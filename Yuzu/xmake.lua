@@ -18,9 +18,10 @@ add_packages(
         { public = true }
 )
 
-add_defines(
-        "YUZU_PROFILER_ENABLED=1",
-        { public = true }
-)
+if is_mode("debug") then
+    add_defines("YUZU_PROFILER_ENABLED=1", "YUZU_ENABLE_CONTRACTS=1", { public = true })
+elseif is_mode("release") then
+    add_defines("YUZU_PROFILER_ENABLED=0", "YUZU_ENABLE_CONTRACTS=0", { public = true })
+end
 
 target_end()

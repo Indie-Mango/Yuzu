@@ -2,11 +2,9 @@
 
 int main(int argc, char** argv)
 {
-    Yuzu::ProfileZone zone{"Scope"};
-    
-    std::this_thread::sleep_for(std::chrono::seconds(3));
+    std::vector<std::string> args(argc);
+    for (Yuzu::U32 i = 0; i < argc; i++)
+        args[i] = argv[i];
 
-    Yuzu::Logger::Error("Error");
-    Yuzu::Logger::Warning("Warning");
-    Yuzu::Logger::Info("Info");
+    Yuzu::Main::Run(std::move(args));
 }

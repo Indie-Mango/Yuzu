@@ -17,5 +17,12 @@ if is_plat("windows") then
     end
 end
 
+if is_mode("debug") then
+    set_optimize("none")
+elseif is_mode("release") then
+    set_optimize("fastest")
+    set_strip("all")
+end
+
 includes("Yuzu")
 includes("Sandbox")

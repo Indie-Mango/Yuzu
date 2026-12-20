@@ -17,7 +17,7 @@ export namespace Yuzu {
         ProfileZone& operator=(ProfileZone&& other) = delete;
 
     private:
-        U32 m_ID;
-        S32 m_Active;
+        U32 m_ID = 0;
+        S32 m_Active = 0;
     };
-}; // namespace Yuzu
+} // namespace Yuzu
