@@ -1,20 +1,22 @@
 ﻿export module Yuzu.Main;
+export import :Application;
+export import :Engine;
+
 import Yuzu.Core;
 
 export namespace Yuzu {
     class Main
     {
     public:
-        static S8 Run(std::vector<std::string>&& args)
+        static S32 Run(std::vector<std::string>&& args,
+                       const std::function<Application*(std::vector<std::string>&&)>& createApplication)
         {
-            ProfileZone zone{"Main"};
+            Arena engineArena{1'000'000};
+            Arena frameArena{200'000};
 
-            Arena arena{1'000'000};
-            F32* f = arena.Create<F32>(0.567f);
-            F64* g = arena.Create<F64>(67.086969);
-            F32* h = arena.Create<F32>(883.34);
-
-            bool b = arena.Create<bool>(false);
+            Engine* e = Engine::Init(std::move(args), engineArena, createApplication);
+            e->MainLoop(frameArena);
+            Engine::Shutdown();
 
             return Program::ExitCode::Success;
         }

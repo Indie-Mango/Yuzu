@@ -10,3 +10,5 @@ export import :Debug.Program;
 export import :Debug.Profiler;
 
 export import :IO.Logger;
+
+export import :Misc.TimeStep;
