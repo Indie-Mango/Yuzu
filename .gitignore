@@ -1,0 +1,8 @@
+﻿# Jetbrains IDE
+.idea
+
+# Build system
+build
+.xmake
+vsxmake2022
+Yuzu.sln
