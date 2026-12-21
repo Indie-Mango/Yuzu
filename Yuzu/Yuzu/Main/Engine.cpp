@@ -7,7 +7,7 @@ namespace Yuzu {
     {
         ContractAssert([&]() { return s_Engine == nullptr; });
 
-        s_Engine = new Engine{std::move(args), arena, createApplication};
+        new Engine{std::move(args), arena, createApplication};
 
         return s_Engine;
     }
@@ -17,7 +17,7 @@ namespace Yuzu {
         ContractAssert([&]() { return s_Engine != nullptr; });
     }
 
-    void Engine::MainLoop(Arena& frameArena) const
+    void Engine::MainLoop(Arena& frameArena)
     {
         TimeStep ts;
         F32 accumulatedTime = 0.0f;
@@ -25,6 +25,8 @@ namespace Yuzu {
         while (m_Application->IsRunning())
         {
             frameArena.Reset();
+
+            SDLContext::PollEvents(m_EventBus, m_Window);
 
             ts.Update();
             accumulatedTime += ts.Time;
@@ -36,14 +38,26 @@ namespace Yuzu {
                 m_Application->FixedUpdate(s_FixedTimeStep);
                 accumulatedTime -= s_FixedTimeStep;
             }
+
+            m_EventBus.Flush();
         }
     }
 
     Engine::Engine(std::vector<std::string>&& args, Arena& arena,
                    const std::function<Application*(std::vector<std::string>&&)>& createApplication) : m_Arena(arena)
     {
+        s_Engine = this;
+
+        m_Window = Shared<Window>::Create(WindowCreateInfo{});
+
         m_Application = createApplication(std::move(args));
     }
 
-    Engine::~Engine() { delete m_Application; }
+    Engine::~Engine()
+    {
+        m_Window->Close();
+        m_Window.Reset();
+
+        delete m_Application;
+    }
 } // namespace Yuzu

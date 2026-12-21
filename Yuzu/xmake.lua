@@ -1,6 +1,6 @@
 ﻿add_requires(
         "tracy",
-        "stb"
+        "libsdl3"
 )
 
 target("Yuzu")
@@ -14,7 +14,7 @@ add_includedirs(".", { public = true })
 
 add_packages(
         "tracy",
-        "stb",
+        "libsdl3",
         { public = true }
 )
 

@@ -17,10 +17,14 @@ export namespace Yuzu {
                             const std::function<Application*(std::vector<std::string>&&)>& createApplication);
         static void Shutdown();
 
-        void MainLoop(Arena& frameArena) const;
+        void MainLoop(Arena& frameArena);
+
+        static EventBus& GetEventBus() { return s_Engine->m_EventBus; }
+        static Shared<Window>& GetWindow() { return s_Engine->m_Window; }
 
     private:
-        Engine(std::vector<std::string>&& args,Arena& arena, const std::function<Application*(std::vector<std::string>&&)>& createApplication);
+        Engine(std::vector<std::string>&& args, Arena& arena,
+               const std::function<Application*(std::vector<std::string>&&)>& createApplication);
         ~Engine();
 
     private:
@@ -29,5 +33,8 @@ export namespace Yuzu {
 
         Application* m_Application;
         Arena& m_Arena;
+
+        EventBus m_EventBus;
+        Shared<Window> m_Window;
     };
 } // namespace Yuzu

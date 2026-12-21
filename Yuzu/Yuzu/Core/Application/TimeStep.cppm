@@ -1,4 +1,4 @@
-﻿export module Yuzu.Core:Misc.TimeStep;
+﻿export module Yuzu.Core:Application.TimeStep;
 import :Common;
 
 export namespace Yuzu {
