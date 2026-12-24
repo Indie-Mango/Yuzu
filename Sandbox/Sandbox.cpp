@@ -17,6 +17,8 @@ namespace {
 
         void FixedUpdate(Yuzu::F32 ts) override {}
 
+        void Render() override {}
+
     private:
         Yuzu::EventConnection<Yuzu::WindowClosedEvent> m_WindowClosedConnection;
     };

@@ -18,4 +18,6 @@ export import :Application.Window;
 export import :Application.TimeStep;
 export import :Application.SDLContext;
 
+export import :Renderer.RendererContext;
+
 export import :Math;

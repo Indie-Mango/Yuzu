@@ -90,7 +90,7 @@ export namespace Yuzu {
 
         template<typename U>
         friend class Shared;
-        
+
         template<typename U>
         friend class Weak;
     };

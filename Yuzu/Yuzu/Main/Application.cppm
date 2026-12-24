@@ -16,6 +16,7 @@ export namespace Yuzu {
 
         virtual void Update(F32 ts) = 0;
         virtual void FixedUpdate(F32 ts) = 0;
+        virtual void Render() = 0;
 
         bool IsRunning() const { return m_Running; }
 

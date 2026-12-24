@@ -1,6 +1,8 @@
 ﻿module Yuzu.Main;
 import Yuzu.Core;
 
+import Yuzu.System.Renderer;
+
 namespace Yuzu {
     Engine* Engine::Init(std::vector<std::string>&& args, Arena& arena,
                          const std::function<Application*(std::vector<std::string>&&)>& createApplication)
@@ -39,6 +41,13 @@ namespace Yuzu {
                 accumulatedTime -= s_FixedTimeStep;
             }
 
+            Renderer::BeginFrame();
+            if (Renderer::CanRender())
+            {
+                m_Application->Render();
+            }
+            Renderer::EndFrame();
+
             m_EventBus.Flush();
         }
     }
@@ -49,12 +58,15 @@ namespace Yuzu {
         s_Engine = this;
 
         m_Window = Shared<Window>::Create(WindowCreateInfo{});
+        Renderer::SetContext(m_Window);
 
         m_Application = createApplication(std::move(args));
     }
 
     Engine::~Engine()
     {
+        Renderer::SetContext({});
+
         m_Window->Close();
         m_Window.Reset();
 

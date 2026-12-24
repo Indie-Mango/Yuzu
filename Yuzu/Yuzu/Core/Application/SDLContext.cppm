@@ -25,7 +25,7 @@ export namespace Yuzu {
         static void PollEvents(EventBus& eventBus, const Weak<Window>& window)
         {
             Input::UpdateLastInput();
-            
+
             SDL_Event e;
             while (SDL_PollEvent(&e))
             {
@@ -54,7 +54,7 @@ export namespace Yuzu {
                     default:;
                 }
             }
-            
+
             Input::ValidatePointers();
         }
 

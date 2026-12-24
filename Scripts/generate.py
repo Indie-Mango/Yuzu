@@ -26,7 +26,7 @@ def main():
         cwd=ROOT,
         check=True
     )
-    
+
     solutions = list(VS_DIR.glob("*.sln"))
 
     if not solutions:
