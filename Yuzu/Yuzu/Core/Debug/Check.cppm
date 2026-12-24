@@ -5,7 +5,7 @@ import :IO.Logger;
 import std;
 
 export namespace Yuzu {
-    void AssertFail(std::string_view msg, const std::source_location& loc)
+    [[noreturn]] void AssertFail(std::string_view msg, const std::source_location& loc)
     {
         Logger::Error(loc, "Assertion failed: {}", msg);
         Program::Exit();

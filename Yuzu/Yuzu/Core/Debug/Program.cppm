@@ -4,7 +4,7 @@ import :Common;
 import std;
 
 export namespace Yuzu::Program {
-    void Exit() { std::abort(); }
+    [[noreturn]] void Exit() { std::abort(); }
 
     namespace ExitCode {
         constexpr S32 Success = 0;

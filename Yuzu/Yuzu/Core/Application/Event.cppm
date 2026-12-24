@@ -127,7 +127,7 @@ export namespace Yuzu {
     }
 
     template<typename T, typename F>
-    EventConnection<T> EventBus::Connect(F&& callback)
+    [[nodiscard]] EventConnection<T> EventBus::Connect(F&& callback)
     {
         auto wrapper = [fn = std::forward<F>(callback)](const std::any& event) mutable -> EventState {
             return std::invoke(fn, std::any_cast<const T&>(event));

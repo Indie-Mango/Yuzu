@@ -191,4 +191,4 @@ export namespace Yuzu {
     private:
         std::weak_ptr<T> m_Data;
     };
-} // namespace Mango
+} // namespace Yuzu

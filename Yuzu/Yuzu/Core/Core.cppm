@@ -17,3 +17,5 @@ export import :Application.Input;
 export import :Application.Window;
 export import :Application.TimeStep;
 export import :Application.SDLContext;
+
+export import :Math;

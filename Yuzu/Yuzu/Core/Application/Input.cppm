@@ -3,6 +3,7 @@
 
 export module Yuzu.Core:Application.Input;
 import :Application.InputCodes;
+import :Math;
 
 export namespace Yuzu {
     struct Input
@@ -39,6 +40,10 @@ export namespace Yuzu {
             return (s_LastMouseButtons & SDL_BUTTON_MASK(button)) != (s_MouseButtons & SDL_BUTTON_MASK(button));
         }
 
+        static Math::Vec2 GetMousePosition() { return s_MousePosition; }
+        static Math::Vec2 GetLastMousePosition() { return s_LastMousePosition; }
+        static bool MouseMoved() { return s_MousePosition != s_LastMousePosition; }
+
     private:
         static void UpdateLastInput()
         {
@@ -51,14 +56,15 @@ export namespace Yuzu {
             {
                 s_LastMouseButtons = s_MouseButtons;
             }
+
+            s_LastMousePosition = s_MousePosition;
         }
 
         static void ValidatePointers()
         {
             s_Keys = SDL_GetKeyboardState(nullptr);
 
-            float x, y; // TODO
-            s_MouseButtons = SDL_GetMouseState(&x, &y);
+            s_MouseButtons = SDL_GetMouseState(&s_MousePosition.X, &s_MousePosition.Y);
         }
 
     private:
@@ -67,6 +73,9 @@ export namespace Yuzu {
 
         inline static SDL_MouseButtonFlags s_MouseButtons = 0;
         inline static SDL_MouseButtonFlags s_LastMouseButtons = 0;
+
+        inline static Math::Vec2 s_MousePosition;
+        inline static Math::Vec2 s_LastMousePosition;
 
         friend struct SDLContext;
     };
